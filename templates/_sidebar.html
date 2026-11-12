@@ -1,0 +1,36 @@
+{% from "_icons.html" import icon %}
+{% set links = [
+  ("dashboard", "Pesquisar viagem", "search"),
+  ("destinos_page", "50 destinos", "globe"),
+  ("roteiro_page", "Meu roteiro", "map"),
+  ("roteiro_compartilhado_page", "Roteiro compartilhado", "users"),
+  ("grupo_page", "Viagem em grupo", "plane"),
+  ("orcamento_page", "Orçamento", "wallet"),
+  ("clima_page", "Clima", "sun"),
+  ("perfil", "Meu perfil", "user"),
+] %}
+<header class="topbar">
+  <a class="brand" href="{{ url_for('dashboard') }}"><span class="logo small">TM</span><span><b>Travel</b><small>Monitor</small></span></a>
+  <button class="icon-btn menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">{{ icon("menu") }}</button>
+</header>
+<aside class="sidebar" id="menu">
+  <a class="brand" href="{{ url_for('dashboard') }}"><span class="logo small">TM</span><span><b>Travel</b><small>Monitor</small></span></a>
+  <nav aria-label="Principal">
+    <span class="nav-label">Planejamento</span>
+    {% for endpoint, label, ic in links %}
+      <a class="nav-link{% if request.endpoint == endpoint %} active{% endif %}" href="{{ url_for(endpoint) }}"
+         {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ icon(ic) }}<span>{{ label }}</span></a>
+    {% endfor %}
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="who">
+      <span class="avatar">{{ usuario.nome[:1] | upper }}</span>
+      <span><strong>{{ usuario.nome }}</strong><small>{{ usuario.email }}</small></span>
+    </div>
+    <form method="post" action="{{ url_for('logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="logout" type="submit">{{ icon("logout") }} Sair</button>
+    </form>
+  </div>
+</aside>
+<div class="menu-backdrop" hidden></div>

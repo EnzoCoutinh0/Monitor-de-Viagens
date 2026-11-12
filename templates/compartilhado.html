@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Roteiro compartilhado{% endblock %}
+{% block head_extra %}{% include "_leaflet.html" %}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <span class="eyebrow">COLABORAÇÃO</span>
+  <h1>Roteiro compartilhado</h1>
+  <p>Quem participa do roteiro pode incluir e retirar atividades. O dono controla quem participa.</p>
+</header>
+
+<section class="card">
+  <h2>Roteiros que você pode editar</h2>
+  <div id="sharedRouteList" class="cards-grid"></div>
+</section>
+
+<section id="planner" class="card" hidden>
+  <div class="section-heading">
+    <div><span class="eyebrow">ROTEIRO COLABORATIVO</span><h2 id="routeTitle"></h2><p id="routeSummary" class="muted"></p></div>
+    <button id="shareRoute" class="btn secondary" type="button" hidden>{{ icon("link") }} Copiar link de convite</button>
+  </div>
+  <div class="member-panel">
+    <h3>Participantes</h3>
+    <div id="routeMembers" class="chips"></div>
+  <form id="inviteForm" class="invite-form" hidden>
+    <label>Convidar por e-mail
+      <span class="inline-form">
+        <input id="inviteEmail" type="email" placeholder="email@exemplo.com" required>
+        <button class="btn secondary" type="submit">{{ icon("send") }} Enviar convite</button>
+      </span>
+    </label>
+    <small class="hint">Quem já tem conta entra no roteiro na hora. Quem não tem recebe o link para criar a conta.</small>
+  </form>
+  </div>
+  {% include "_planner.html" %}
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/planner.js') }}?v=5"></script><script src="{{ url_for('static', filename='js/compartilhado.js') }}?v=5"></script>{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Entrar{% endblock %}
+{% block public %}
+<div class="auth-shell">
+  {% with titulo="Planeje melhor.<br><em>Viaje mais.</em>", texto="Pesquise destinos, monte o roteiro dia a dia e organize o orçamento da viagem, sozinho ou em grupo." %}{% include "_auth_visual.html" %}{% endwith %}
+  <main class="auth-card">
+    <span class="eyebrow">BEM-VINDO</span>
+    <h2>Entrar na sua conta</h2>
+    <p class="muted">Use o e-mail ou o telefone do cadastro.</p>
+    {% include "_flash.html" %}
+    <form method="post" action="{{ url_for('autenticar') }}" class="form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="next" value="{{ next }}">
+      <label>E-mail ou telefone
+        <input name="identificador" type="text" inputmode="email" autocomplete="username" maxlength="180"
+               placeholder="voce@exemplo.com ou (27) 99999-9999" required autofocus>
+      </label>
+      <label>Senha
+        <span class="password-wrap">
+          <input id="senha" name="senha" type="password" autocomplete="current-password" maxlength="128" required>
+          <button type="button" class="password-toggle" data-toggle-password="senha" aria-label="Mostrar senha" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </span>
+      </label>
+      <button class="btn primary full" type="submit">Entrar</button>
+    </form>
+    <p class="switch">Ainda não tem conta? <a href="{{ url_for('cadastro', next=next) if next else url_for('cadastro') }}">Criar conta</a></p>
+  </main>
+</div>
+{% endblock %}

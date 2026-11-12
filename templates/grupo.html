@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Viagem em grupo{% endblock %}
+{% block content %}
+<header class="page-header">
+  <span class="eyebrow">VIAGEM EM GRUPO</span>
+  <h1>Planeje e divida a viagem</h1>
+  <p>Crie a viagem, convide as pessoas pelo link e somem juntos os gastos. O app mostra quanto fica para cada um.</p>
+</header>
+
+<section class="card">
+  <div class="section-heading"><div><h2>Criar viagem em grupo</h2><p class="muted">Comece do zero ou use um dos pacotes de exemplo abaixo.</p></div></div>
+  <form id="groupCreateForm" class="form">
+    <div class="grid-4">
+      <label>Nome da viagem<input id="groupName" maxlength="180" placeholder="Ex.: Férias em família" required></label>
+      <label>Destino<input id="groupDestination" maxlength="180" placeholder="Ex.: Salvador, BA" required></label>
+      <label>Data de início<input id="groupDate" type="date"></label>
+      <label>Dias<input id="groupDays" type="number" min="1" max="60" value="5" required></label>
+    </div>
+    <label>Descrição<input id="groupDescription" maxlength="500" placeholder="Combinados do grupo, objetivo da viagem..."></label>
+    <button class="btn primary" type="submit">{{ icon("plus") }} Criar viagem</button>
+  </form>
+  <h3 class="mt">Pacotes de exemplo <span class="badge demo">valores fictícios</span></h3>
+  <div id="groupPackages" class="cards-grid small-cards"></div>
+</section>
+
+<section class="card">
+  <h2>Minhas viagens em grupo</h2>
+  <div id="groupList" class="cards-grid"></div>
+</section>
+
+<section id="groupWorkspace" class="card" hidden>
+  <div class="section-heading">
+    <div><span class="eyebrow">GRUPO</span><h2 id="groupTitle"></h2><p id="groupSummary" class="muted"></p></div>
+    <div class="button-row">
+      <button id="copyGroupLink" class="btn secondary" type="button">{{ icon("link") }} Copiar convite</button>
+      <button id="deleteGroup" class="btn ghost danger-text" type="button" hidden>{{ icon("trash") }} Excluir</button>
+    </div>
+  </div>
+  <div class="group-grid">
+    <div>
+      <h3>Gastos da viagem</h3>
+      <form id="groupItemForm" class="inline-form wrap">
+        <select id="groupItemCategory" aria-label="Categoria">
+          <option>hotel</option><option>voo</option><option>ônibus</option><option>passeio</option><option>alimentação</option><option>transporte</option><option>outro</option>
+        </select>
+        <input id="groupItemName" maxlength="220" placeholder="Ex.: Hotel por 5 noites" required aria-label="Item">
+        <input id="groupItemPrice" inputmode="decimal" placeholder="Valor (R$)" required aria-label="Valor">
+        <button class="btn primary" type="submit">{{ icon("plus") }} Adicionar</button>
+      </form>
+      <div id="groupItems" class="rows"></div>
+      <h3 class="mt">Participantes</h3>
+      <div id="memberList" class="rows"></div>
+      <form id="memberForm" class="inline-form" hidden>
+        <input id="memberEmail" type="email" placeholder="E-mail de quem já tem conta" required>
+        <button class="btn secondary" type="submit">{{ icon("plus") }} Adicionar</button>
+      </form>
+    </div>
+    <aside class="total-box">
+      <span>Total do grupo</span>
+      <strong id="groupTotal">R$ 0,00</strong>
+      <small id="groupPerPerson"></small>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/grupo.js') }}?v=5"></script>{% endblock %}

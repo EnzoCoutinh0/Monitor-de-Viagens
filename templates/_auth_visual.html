@@ -1,0 +1,12 @@
+{% from "_icons.html" import icon %}
+<section class="auth-visual">
+  <span class="logo">TM</span>
+  <span class="eyebrow">TRAVEL MONITOR</span>
+  <h1>{{ titulo | safe }}</h1>
+  <p>{{ texto }}</p>
+  <ul class="pills">
+    <li>{{ icon("map") }} Roteiro por dia</li>
+    <li>{{ icon("users") }} Planejamento em grupo</li>
+    <li>{{ icon("sun") }} Previsão do tempo</li>
+  </ul>
+</section>

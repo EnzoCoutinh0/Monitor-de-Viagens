@@ -1,0 +1,30 @@
+{% from "_icons.html" import icon %}
+{# Área de planejamento por dias, usada em "Meu roteiro" e em "Roteiro compartilhado". #}
+<div id="dayTabs" class="day-tabs" role="tablist"></div>
+<div class="planner-layout">
+  <div>
+    <form id="activityForm" class="form activity-form">
+      <div class="grid-2">
+        <label>Começa<input id="startTime" type="time" value="09:00" required></label>
+        <label>Termina<input id="endTime" type="time" value="11:00" required></label>
+      </div>
+      <label>O que fazer<input id="activityTitle" maxlength="180" placeholder="Ex.: Almoço no Mercado Modelo" required></label>
+      <div class="grid-2">
+        <label>Tipo
+          <select id="activityType">
+            <option value="ponto turístico">Ponto turístico</option><option value="alimentação">Alimentação</option>
+            <option value="atividade">Atividade</option><option value="transporte">Transporte</option>
+            <option value="hotel">Hotel</option><option value="outro">Outro</option>
+          </select>
+        </label>
+        <label>Observação<input id="activityNotes" maxlength="500" placeholder="Reserva, endereço..."></label>
+      </div>
+      <button class="btn primary" type="submit">{{ icon("plus") }} Adicionar ao dia</button>
+    </form>
+    <div id="dayList" class="timeline"></div>
+  </div>
+  <div>
+    <div id="routeMap" class="map-box"></div>
+    <p class="muted small">O mapa mostra as atividades do dia quando o local é encontrado automaticamente.</p>
+  </div>
+</div>

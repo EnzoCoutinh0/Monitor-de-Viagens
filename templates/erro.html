@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }}{% endblock %}
+{% macro corpo() %}
+  <section class="error-page">
+    <span class="logo">TM</span>
+    <h1>{{ titulo }}</h1>
+    <p class="muted">{{ mensagem }}</p>
+    <a class="btn primary" href="{{ url_for('dashboard') if usuario else url_for('login') }}">{{ "Voltar ao início" if usuario else "Ir para o login" }}</a>
+  </section>
+{% endmacro %}
+{% block content %}{{ corpo() }}{% endblock %}
+{% block public %}<div class="error-shell">{{ corpo() }}</div>{% endblock %}

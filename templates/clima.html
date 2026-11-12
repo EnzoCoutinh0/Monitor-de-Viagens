@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Clima{% endblock %}
+{% block content %}
+<header class="page-header">
+  <span class="eyebrow">CLIMA</span>
+  <h1>Previsão do tempo da viagem</h1>
+  <p>Veja até 7 dias de previsão a partir da data escolhida. A previsão alcança no máximo 16 dias à frente.</p>
+</header>
+<section class="card">
+  <form id="weatherForm" class="search-form compact">
+    <label>Destino<span class="autocomplete"><input id="weatherDestination" autocomplete="off" placeholder="Ex.: Salvador, BA ou Lisboa" required><span class="suggestions" role="listbox"></span></span></label>
+    <label>A partir de<input id="weatherDate" type="date" required></label>
+    <button class="btn primary" type="submit">{{ icon("sun") }} Ver previsão</button>
+  </form>
+  <div id="weatherResult" aria-live="polite"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/weather.js') }}?v=5"></script>{% endblock %}

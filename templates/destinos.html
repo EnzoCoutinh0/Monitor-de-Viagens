@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}50 destinos{% endblock %}
+{% block content %}
+<header class="page-header">
+  <span class="eyebrow">DESTINOS</span>
+  <h1>50 destinos para inspirar sua próxima viagem</h1>
+  <p>Cada destino tem atrações de referência para começar o planejamento. Toque no coração para salvar nos favoritos.</p>
+</header>
+<section class="card">
+  <div class="toolbar">
+    <input id="destinationSearch" type="search" placeholder="Pesquisar cidade, país ou atração..." aria-label="Pesquisar destinos">
+    <div class="segmented" role="group" aria-label="Região">
+      <button type="button" class="active" data-region="">Todos</button>
+      <button type="button" data-region="Brasil">Brasil</button>
+      <button type="button" data-region="Internacional">Internacional</button>
+      <button type="button" data-region="favoritos">{{ icon("heart") }} Favoritos</button>
+    </div>
+    <span id="destinationCount" class="muted"></span>
+  </div>
+  <div class="cards-grid">
+    {% for d in destinos %}
+      {% set fav = d.cidade in favorite_destinations %}
+      <article class="dest-card" data-search="{{ (d.cidade ~ ' ' ~ d.pais ~ ' ' ~ d.descricao ~ ' ' ~ d.pontos|join(' '))|lower }}" data-region="{{ d.regiao }}" data-favorite="{{ 'sim' if fav else 'nao' }}">
+        <button class="heart{% if fav %} is-favorite{% endif %}" type="button" data-city="{{ d.cidade }}" data-country="{{ d.pais }}" data-uf="{{ d.uf }}"
+                aria-pressed="{{ 'true' if fav else 'false' }}" aria-label="{{ 'Remover ' ~ d.cidade ~ ' dos favoritos' if fav else 'Favoritar ' ~ d.cidade }}">{{ icon("heart") }}</button>
+        <span class="eyebrow">{{ d.regiao }}</span>
+        <h3>{{ d.cidade }}</h3>
+        <p class="meta">{{ d.pais }}{% if d.uf %} · {{ d.uf }}{% endif %}</p>
+        <p class="muted">{{ d.descricao }}</p>
+        <div class="tags">{% for p in d.pontos %}<span>{{ p }}</span>{% endfor %}</div>
+        {% set alvo = d.cidade ~ (', ' ~ d.uf if d.uf else ', ' ~ d.pais) %}
+        <div class="button-row">
+          <a class="btn secondary sm" href="{{ url_for('dashboard', destino=alvo) }}">{{ icon("search") }} Pesquisar</a>
+          <a class="btn secondary sm" href="{{ url_for('roteiro_page', destino=alvo) }}">{{ icon("map") }} Montar roteiro</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  <div id="destinationEmpty" class="empty-state" hidden><strong>Nenhum destino encontrado</strong><p>Tente outro nome ou mude o filtro.</p></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/destinos.js') }}?v=5"></script>{% endblock %}

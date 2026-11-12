@@ -1,0 +1,22 @@
+# Segredos e configuração local
+.env
+instance/
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.zip
+*.log
+
+# Banco SQLite local
+*.db
+*.sqlite3

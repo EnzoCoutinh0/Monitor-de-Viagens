@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Meu perfil{% endblock %}
+{% block content %}
+<header class="page-header">
+  <span class="eyebrow">MINHA CONTA</span>
+  <h1>Meu perfil</h1>
+  <p>Seus dados, pesquisas, lugares salvos, alertas e orçamentos.</p>
+</header>
+
+<section class="profile-grid">
+  <article class="card">
+    <div class="who big"><span class="avatar">{{ user.nome[:1]|upper }}</span><span><strong>{{ user.nome }}</strong><small>Cliente desde {{ user.criado_em.strftime('%m/%Y') }}</small></span></div>
+    <dl class="facts">
+      <dt>E-mail</dt><dd>{{ user.email }}</dd>
+      <dt>Telefone</dt><dd>{{ user.telefone }}</dd>
+    </dl>
+  </article>
+  <article class="card stats">
+    <div><strong>{{ trips|length }}</strong><small>pesquisas</small></div>
+    <div><strong>{{ favorites|length }}</strong><small>favoritos</small></div>
+    <div><strong>{{ wishlist|length }}</strong><small>para visitar</small></div>
+    <div><strong>{{ orders|length }}</strong><small>orçamentos</small></div>
+  </article>
+</section>
+
+<section class="card">
+  <div class="section-heading"><div><span class="eyebrow">LUGARES</span><h2>Favoritos e lugares para visitar</h2></div></div>
+  <div class="two-col">
+    <div>
+      <h3>{{ icon("heart") }} Favoritos</h3>
+      <div class="rows">
+        {% for x in favorites %}
+          <div class="row"><span><b>{{ x.nome }}</b><small>{{ x.cidade or x.tipo }}</small></span>
+            <button class="icon-btn danger-text" data-remove-fav="{{ x.id }}" aria-label="Remover {{ x.nome }}">{{ icon("trash") }}</button></div>
+        {% else %}<p class="muted">Nenhum favorito ainda. Salve destinos na página <a href="{{ url_for('destinos_page') }}">50 destinos</a>.</p>{% endfor %}
+      </div>
+    </div>
+    <div>
+      <h3>{{ icon("pin") }} Quero visitar</h3>
+      <div class="rows">
+        {% for x in wishlist %}
+          <div class="row"><span><b>{{ x.nome }}</b><small>{{ x.cidade or x.tipo }}</small></span>
+            <button class="icon-btn danger-text" data-remove-fav="{{ x.id }}" aria-label="Remover {{ x.nome }}">{{ icon("trash") }}</button></div>
+        {% else %}<p class="muted">Nenhum lugar salvo. Use “Quero visitar” nos resultados da pesquisa.</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="section-heading"><div><span class="eyebrow">ALERTAS</span><h2>Alertas de preço</h2>
+    <p class="muted">Avisa quando um dos pacotes de exemplo do simulador fica abaixo do valor que você definir.</p></div>
+    {% if email_ativo %}
+      <button id="emailTest" class="btn secondary" type="button">{{ icon("send") }} Testar e-mail</button>
+    {% endif %}
+  </div>
+  {% if email_ativo %}
+    <div class="alert success">{{ icon("check") }} Os alertas atingidos são enviados para <b>{{ user.email }}</b> (uma vez cada).</div>
+  {% else %}
+    <div class="alert info">O envio de e-mails não está configurado, então os alertas aparecem só aqui. Veja a seção “E-mails” do README.</div>
+  {% endif %}
+  <div id="alertHits"></div>
+  <form id="alertForm" class="inline-form wrap">
+    <input id="alertDestino" placeholder="Destino, ex.: Rio de Janeiro" required aria-label="Destino">
+    <input id="alertPreco" inputmode="decimal" placeholder="Preço máximo (R$)" required aria-label="Preço máximo">
+    <button class="btn primary" type="submit">{{ icon("plus") }} Criar alerta</button>
+  </form>
+  <div class="rows">
+    {% for a in alerts %}
+      <div class="row"><span><b>{{ a.destino }}</b><small>até {{ a.preco_alvo|brl }}</small></span>
+        <button class="icon-btn danger-text" data-remove-alert="{{ a.id }}" aria-label="Remover alerta">{{ icon("trash") }}</button></div>
+    {% else %}<p class="muted">Nenhum alerta cadastrado.</p>{% endfor %}
+  </div>
+</section>
+
+<section class="card">
+  <div class="section-heading"><div><span class="eyebrow">HISTÓRICO</span><h2>Pesquisas de viagem</h2></div></div>
+  <div class="history-list">
+    {% for v in trips %}
+      <div class="history-item static"><span class="history-icon">{{ icon("plane") }}</span>
+        <span><strong>{{ v.origem }} → {{ v.destino }}</strong><small>{{ v.data_ida.strftime('%d/%m/%Y') }} · {{ "já passou" if v.data_ida < today else "planejada" }}</small></span></div>
+    {% else %}<p class="muted">Nenhuma pesquisa ainda.</p>{% endfor %}
+  </div>
+</section>
+
+<section class="card">
+  <div class="section-heading"><div><span class="eyebrow">ORÇAMENTOS</span><h2>Orçamentos salvos</h2></div></div>
+  <div class="rows">
+    {% for o in orders %}
+      <div class="row"><span><b>Orçamento #{{ o.id }}</b><small>{{ o.criado_em.strftime('%d/%m/%Y') }}</small></span><strong>{{ o.total|brl }}</strong></div>
+    {% else %}<p class="muted">Salve um orçamento na página <a href="{{ url_for('orcamento_page') }}">Orçamento</a> para ele aparecer aqui.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/profile.js') }}?v=5"></script>{% endblock %}

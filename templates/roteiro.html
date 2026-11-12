@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Meu roteiro{% endblock %}
+{% block head_extra %}{% include "_leaflet.html" %}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <span class="eyebrow">ROTEIRO</span>
+  <h1>Monte sua viagem por dias</h1>
+  <p>Escolha o destino e quantos dias vai ficar. Depois programe cada dia por horário.</p>
+</header>
+
+<section id="createTrip" class="card">
+  <h2>Nova viagem</h2>
+  <form id="tripCreateForm" class="search-form compact">
+    <label>Destino<span class="autocomplete"><input id="routeDestination" autocomplete="off" placeholder="Ex.: Salvador, BA" required><span class="suggestions" role="listbox"></span></span></label>
+    <label>Data de início<input id="routeStart" type="date" required></label>
+    <label>Quantos dias?<input id="routeDays" type="number" min="1" max="60" value="5" required></label>
+    <button class="btn primary" type="submit">{{ icon("plus") }} Criar roteiro</button>
+  </form>
+</section>
+
+<section id="planner" class="card" hidden>
+  <div class="section-heading">
+    <div><span class="eyebrow">ROTEIRO</span><h2 id="routeTitle"></h2><p id="routeSummary" class="muted"></p></div>
+    <div class="button-row">
+      <button id="shareRoute" class="btn secondary" type="button">{{ icon("link") }} Copiar link de convite</button>
+      <button id="closeRoute" class="btn ghost" type="button">Fechar</button>
+    </div>
+  </div>
+  <div class="member-panel" id="ownerPanel" hidden>
+    <h3>Pessoas no roteiro</h3>
+    <div id="routeMembers" class="chips"></div>
+  <form id="inviteForm" class="invite-form" hidden>
+    <label>Convidar por e-mail
+      <span class="inline-form">
+        <input id="inviteEmail" type="email" placeholder="email@exemplo.com" required>
+        <button class="btn secondary" type="submit">{{ icon("send") }} Enviar convite</button>
+      </span>
+    </label>
+    <small class="hint">Quem já tem conta entra no roteiro na hora. Quem não tem recebe o link para criar a conta.</small>
+  </form>
+  </div>
+  {% include "_planner.html" %}
+</section>
+
+<section class="card">
+  <h2>Meus roteiros</h2>
+  <div id="routeList" class="cards-grid"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/planner.js') }}?v=5"></script><script src="{{ url_for('static', filename='js/roteiro.js') }}?v=5"></script>{% endblock %}

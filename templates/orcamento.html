@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Orçamento{% endblock %}
+{% block content %}
+<header class="page-header">
+  <span class="eyebrow">ORÇAMENTO</span>
+  <h1>Seu orçamento da viagem</h1>
+  <p>Junte aqui tudo o que pretende gastar e salve para consultar depois no perfil.</p>
+</header>
+
+<section class="card">
+  <div class="section-heading">
+    <div><h2>Carrinho da viagem</h2><p class="muted">Adicione itens pela pesquisa, pelos pacotes abaixo ou manualmente.</p></div>
+    <button class="btn primary" id="finishCart" type="button">{{ icon("check") }} Salvar orçamento</button>
+  </div>
+  <div class="cart-layout">
+    <div>
+      <form id="manualItemForm" class="inline-form wrap">
+        <select id="manualCategory" aria-label="Categoria">
+          <option>hotel</option><option>voo</option><option>ônibus</option><option>passeio</option><option>alimentação</option><option>transporte</option><option>outro</option>
+        </select>
+        <input id="manualName" maxlength="220" placeholder="Item (ex.: Seguro viagem)" required aria-label="Item">
+        <input id="manualPrice" inputmode="decimal" placeholder="Valor (R$)" required aria-label="Valor">
+        <input id="manualQty" type="number" min="1" max="20" value="1" aria-label="Quantidade" class="qty">
+        <button class="btn secondary" type="submit">{{ icon("plus") }} Adicionar</button>
+      </form>
+      <div id="cartList" class="rows"></div>
+    </div>
+    <aside class="total-box">
+      <span>Total estimado</span>
+      <strong id="cartTotal">R$ 0,00</strong>
+      <div id="cartByCategory" class="breakdown"></div>
+    </aside>
+  </div>
+</section>
+
+<section class="card">
+  <div class="section-heading">
+    <div><span class="eyebrow">SIMULADOR</span><h2>Para onde dá para ir com o meu orçamento?</h2>
+      <p class="muted">Os pacotes são exemplos com valores fictícios, só para você testar o planejamento.</p></div>
+  </div>
+  <form id="budgetForm" class="search-form compact">
+    <label>Orçamento (R$)<input id="budgetValue" type="number" min="0" step="50" value="3500"></label>
+    <label>Pessoas<input id="budgetPeople" type="number" min="1" max="10" value="1"></label>
+    <label>Noites<input id="budgetNights" type="number" min="1" max="15" value="4"></label>
+    <button class="btn primary" type="submit">{{ icon("search") }} Ver destinos</button>
+  </form>
+  <div id="budgetPackages" class="cards-grid"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/budget.js') }}?v=5"></script>{% endblock %}

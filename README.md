@@ -1,392 +1,155 @@
 # ✈️ Travel Monitor
 
-> Plataforma web para planejamento e organização de viagens, desenvolvida em Python.
+Plataforma web em **Python (Flask)** para planejar viagens: pesquisa de destinos com mapa, roteiro dia a dia, roteiro colaborativo, viagem em grupo com divisão de gastos, orçamento, previsão do tempo e favoritos.
 
-O **Travel Monitor** foi criado para centralizar informações importantes de uma viagem em um único lugar. A aplicação permite explorar destinos, montar roteiros, organizar informações da viagem, salvar destinos favoritos e acessar tudo através de um perfil de usuário.
+![Pesquisa de viagem](docs/pesquisa.png)
 
-O projeto também conta com autenticação por **e-mail ou número de telefone**, tornando o acesso mais flexível.
+## Funcionalidades
 
----
-
-## 📌 Sobre o projeto
-
-O Travel Monitor nasceu com a proposta de facilitar o planejamento de viagens de forma simples e organizada.
-
-A aplicação reúne recursos para:
-
-- 🌍 Explorar destinos turísticos
-- ❤️ Salvar destinos favoritos
-- 🗺️ Criar e organizar roteiros
-- 👤 Gerenciar o perfil do usuário
-- 🔐 Fazer login com e-mail ou telefone
-- 📋 Visualizar informações relacionadas à viagem
-- 💰 Organizar informações de orçamento
-- 🌦️ Consultar informações de clima
-- 👥 Trabalhar com recursos de compartilhamento e grupos
-
----
-
-## ✨ Principais funcionalidades
-
-### 🔐 Autenticação
-
-O sistema permite autenticação utilizando:
-
-- E-mail
-- Número de telefone
-
-O telefone pode ser informado com ou sem formatação, facilitando o acesso do usuário.
-
-### ❤️ Favoritos
-
-Os destinos podem ser adicionados aos favoritos diretamente na área de destinos.
-
-O comportamento é visual:
-
-```text
-♡  Destino não favoritado
-
-♥  Destino favoritado
-```
-
-Os favoritos ficam associados ao perfil do usuário e podem ser consultados posteriormente.
-
-### 🌎 Destinos
-
-O projeto possui uma coleção de **50 destinos** para exploração.
-
-Cada destino pode ser utilizado como parte do planejamento da viagem e também pode ser salvo como favorito.
-
-### 🗺️ Meu roteiro
-
-A área de roteiro permite organizar os elementos da viagem em um único lugar.
-
-A interface foi organizada para manter uma apresentação consistente de títulos, categorias e informações.
-
-### 👤 Perfil
-
-O perfil concentra informações relacionadas ao usuário e seus destinos favoritos.
-
-### 💰 Orçamento
-
-A aplicação possui uma área dedicada à organização das informações financeiras da viagem.
-
-### 🌦️ Clima
-
-O projeto possui uma área específica para informações climáticas relacionadas à viagem.
-
-### 👥 Compartilhamento e grupos
-
-Também existem recursos voltados para compartilhamento de informações e organização em grupos.
-
----
-
-## 🛠️ Tecnologias
-
-O projeto utiliza principalmente:
-
-| Tecnologia | Utilização |
+| Área | O que faz |
 |---|---|
-| 🐍 Python | Backend da aplicação |
-| 🌐 HTML | Estrutura das páginas |
-| 🎨 CSS | Interface e estilos |
-| ⚡ JavaScript | Interações da interface |
-| 🗄️ SQL | Estrutura do banco de dados |
-| 🧩 Jinja | Renderização dos templates |
+| 🔐 **Conta** | Cadastro e login por **e-mail ou telefone** (com ou sem máscara). Senhas com Argon2. |
+| 🔎 **Pesquisa** | Hotéis e pontos turísticos reais do destino (OpenStreetMap), no mapa e em lista. Links prontos para comparar preços no **Google Voos** e no **Booking** com as datas preenchidas. |
+| 🧪 **Modo demonstração** | Voos, ônibus e hotéis fictícios (identificados como tal) para testar o orçamento. |
+| 🌎 **50 destinos** | Busca por cidade, país ou atração, filtro por região e por favoritos. |
+| 🗺️ **Roteiro** | Viagem dividida por dias, atividades por horário e localização automática no mapa. |
+| 👥 **Roteiro compartilhado** | Convite **por e-mail** ou por link: quem entra na conta passa a editar junto. O dono controla os participantes. |
+| ✈ **Viagem em grupo** | Convite por link, gastos lançados por qualquer participante e **valor por pessoa**. |
+| 💰 **Orçamento** | Carrinho com itens da pesquisa, pacotes de exemplo ou itens manuais, total por categoria. |
+| ☀️ **Clima** | Previsão de 7 dias (Open-Meteo) para destinos no Brasil e no exterior. |
+| 🔔 **Alertas de preço** | Aviso **por e-mail** quando um pacote fica abaixo do valor definido. |
+| 👤 **Perfil** | Favoritos, “quero visitar”, alertas de preço, histórico e orçamentos salvos. |
 
----
+<p align="center"><img src="docs/celular.png" width="260" alt="Versão para celular"></p>
 
-## 📁 Estrutura do projeto
+## Como executar
 
-```text
-Travel-Monitor/
-│
-├── app.py
-├── config.py
-├── extensions.py
-├── models.py
-├── database.sql
-├── requirements.txt
-├── .env.example
-├── .gitignore
-├── README.md
-│
-├── services/
-│   ├── destinations.py
-│   └── travel.py
-│
-├── templates/
-│   ├── _sidebar.html
-│   ├── base.html
-│   ├── cadastro.html
-│   ├── clima.html
-│   ├── compartilhado.html
-│   ├── dashboard.html
-│   ├── destinos.html
-│   ├── grupo.html
-│   ├── login.html
-│   ├── orcamento.html
-│   ├── perfil.html
-│   └── roteiro.html
-│
-└── static/
-    ├── css/
-    │   └── style.css
-    │
-    └── js/
-        ├── auth.js
-        ├── budget.js
-        ├── compartilhado.js
-        ├── dashboard.js
-        ├── destinos.js
-        ├── grupo.js
-        ├── profile.js
-        ├── roteiro.js
-        ├── search.js
-        └── weather.js
-```
-
----
-
-## 🚀 Como executar o projeto
-
-### 1. Clone o repositório
+**Requisitos:** Python 3.10+ e, opcionalmente, MySQL (o XAMPP serve).
 
 ```bash
-git clone https://github.com/SEU-USUARIO/travel-monitor.git
-cd travel-monitor
-```
+git clone https://github.com/EnzoCoutinh0/Monitor-de-Viagens.git
+cd Monitor-de-Viagens
 
-Substitua `SEU-USUARIO` pelo seu usuário do GitHub.
-
-### 2. Crie um ambiente virtual
-
-No Windows:
-
-```bash
 python -m venv venv
-venv\Scripts\activate
-```
+venv\Scripts\activate          # Windows
+# source venv/bin/activate     # Linux/macOS
 
-No Linux/macOS:
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-### 3. Instale as dependências
-
-```bash
 pip install -r requirements.txt
-```
-
-### 4. Configure as variáveis de ambiente
-
-Crie um arquivo `.env` baseado no exemplo:
-
-```bash
-cp .env.example .env
-```
-
-No Windows, também é possível simplesmente copiar `.env.example` e renomeá-lo para `.env`.
-
-Preencha as variáveis necessárias de acordo com a configuração do seu ambiente.
-
-> **Importante:** nunca publique o arquivo `.env` no GitHub.
-
-### 5. Configure o banco de dados
-
-Utilize o arquivo:
-
-```text
-database.sql
-```
-
-para criar a estrutura necessária do banco.
-
-Depois, confira as configurações de conexão no arquivo `.env`.
-
-### 6. Execute a aplicação
-
-```bash
+copy .env.example .env         # Windows  (Linux/macOS: cp .env.example .env)
 python app.py
 ```
 
-Depois, abra no navegador o endereço exibido pela aplicação.
+Abra **http://localhost:5000**.
 
----
+### Banco de dados
 
-## 🔒 Segurança
+- **MySQL (padrão):** ligue o MySQL no XAMPP e crie o banco `monitor_viagens` (ou importe `database.sql` no phpMyAdmin). As tabelas são criadas sozinhas na primeira execução.
+- **Sem MySQL, para testar rápido:** no `.env`, use `DATABASE_URL=sqlite:///travel.db`.
 
-Este projeto possui um `.gitignore` preparado para evitar o envio acidental de arquivos sensíveis ou temporários.
+### Configuração (`.env`)
 
-Não publique no GitHub:
+| Variável | Para que serve |
+|---|---|
+| `SECRET_KEY` | Assina sessões e links de convite. Se ficar vazia, o app gera uma e guarda em `instance/secret_key`. |
+| `DATABASE_URL` | Conexão do banco (MySQL ou SQLite). |
+| `SESSION_COOKIE_SECURE` | `1` em produção com HTTPS. |
+| `FLASK_DEBUG` | `1` para desenvolvimento. |
+| `APP_URL` e `SMTP_*` | Envio de e-mails (veja abaixo). |
 
-- `.env`
-- senhas
-- chaves de API
-- credenciais de banco
-- tokens
-- arquivos `.pyc`
-- diretórios `__pycache__`
-- arquivos de ambiente virtual
+### E-mails (convites e alertas de preço)
 
-Antes de colocar o projeto em produção, revise também as configurações de segurança do ambiente.
+Sem configuração, o app funciona normalmente: o convite para roteiro gera um link que é copiado para você mandar por WhatsApp, e os alertas aparecem só no site. Para enviar e-mails de verdade, preencha no `.env`:
 
----
+**Opção 1: Brevo (grátis, 300 e-mails por dia)**
 
-## 🧹 Organização do código
+1. Crie uma conta em [brevo.com](https://www.brevo.com) e confirme o seu e-mail como remetente (*Senders, Domains & Dedicated IPs → Senders*).
+2. Em *SMTP & API → SMTP*, gere uma chave SMTP.
+3. No `.env`:
 
-A estrutura foi organizada para evitar código desnecessariamente repetido.
-
-Por exemplo, elementos compartilhados da interface ficam em templates reutilizáveis, como:
-
-```text
-templates/_sidebar.html
+```env
+SMTP_HOST=smtp-relay.brevo.com
+SMTP_PORT=587
+SMTP_SECURITY=starttls
+SMTP_USER=o-login-smtp-que-aparece-na-brevo@smtp-brevo.com
+SMTP_PASSWORD=a-chave-smtp
+SMTP_FROM=seu-email-confirmado@gmail.com
 ```
 
-A lógica relacionada a funcionalidades específicas também foi separada em módulos dentro de:
+**Opção 2: Gmail**, se a sua conta permitir *senhas de app* (exige verificação em duas etapas):
 
-```text
-services/
+```env
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_SECURITY=ssl
+SMTP_USER=seu-email@gmail.com
+SMTP_PASSWORD=senha de app de 16 letras
+SMTP_FROM=seu-email@gmail.com
 ```
 
-Isso facilita manutenção, leitura e evolução do projeto.
+Reinicie o app e use **Perfil → Testar e-mail** para conferir.
 
----
+- **Convite para roteiro:** abra um roteiro seu e informe o e-mail da pessoa. Se ela já tem conta, entra como colaboradora na hora. Se não tem, o e-mail leva ao cadastro e, depois do login, ao roteiro.
+- **Alertas de preço:** quando um alerta é atingido, o aviso vai para o e-mail da sua conta, uma vez para cada destino. Os preços comparados são dos pacotes de exemplo do app, que são fictícios.
+- **`APP_URL`:** endereço usado nos links dos e-mails. Rodando no seu PC, o link aponta para `localhost` e só funciona no seu computador. Para outras pessoas abrirem, o app precisa estar hospedado e o `APP_URL` deve ser o endereço público.
+- **Verificar alertas automaticamente:** o comando `flask --app app alertas` envia os alertas pendentes. No Windows, dá para agendar no *Agendador de Tarefas* (ação: `venv\Scripts\flask.exe`, argumentos: `--app app alertas`, iniciar em: pasta do projeto).
 
-## ❤️ Sistema de favoritos
+## Testes
 
-O sistema de favoritos foi desenvolvido para manter o estado associado ao usuário.
-
-Fluxo básico:
-
-```text
-Usuário
-   │
-   ▼
-Escolhe um destino
-   │
-   ▼
-Clica no coração
-   │
-   ├── ♡ → ♥  Adiciona aos favoritos
-   │
-   └── ♥ → ♡  Remove dos favoritos
-   │
-   ▼
-Favorito permanece associado ao perfil
+```bash
+pip install -r requirements-dev.txt
+pytest
 ```
 
-Dessa forma, o usuário pode sair da página e consultar posteriormente os destinos que escolheu.
+Os testes usam um SQLite temporário e não acessam a internet. Eles cobrem cadastro, login, proteção contra redirecionamento externo, pesquisa, clima, carrinho, favoritos, alertas, permissões de roteiro e de grupo, e os links de convite.
 
----
+## Fontes de dados
 
-## 🗺️ Fluxo geral da aplicação
+| Dado | Fonte |
+|---|---|
+| Hotéis, atrações e localização | [OpenStreetMap](https://www.openstreetmap.org) (Nominatim e Overpass) |
+| Previsão do tempo | [Open-Meteo](https://open-meteo.com) |
+| Mapa | [Leaflet](https://leafletjs.com) + OpenStreetMap |
+| Preços de voo, ônibus e hotel | Links de busca para Google Voos, Google e Booking |
+
+> A API da Amadeus, usada nas versões anteriores para voos e hotéis, foi desativada em julho de 2026. Em vez de exibir dados inventados como se fossem reais, o app gera links de comparação já preenchidos.
+
+## Segurança
+
+- Senhas com **Argon2**, regra mínima de 15 caracteres (recomendação do NIST para senha como único fator)
+- **CSRF** em todos os formulários e chamadas da API
+- **Limite de tentativas** no login, cadastro e pesquisa
+- Redirecionamento após o login só para páginas internas (evita *open redirect*)
+- Cada usuário só acessa os próprios dados; roteiros e grupos checam dono e participantes
+- Cabeçalhos de segurança, incluindo **Content-Security-Policy**
+- Saída escapada no HTML e no JavaScript (proteção contra XSS)
+
+## Estrutura
 
 ```text
-                    ┌───────────────┐
-                    │    Usuário    │
-                    └───────┬───────┘
-                            │
-                            ▼
-                    ┌───────────────┐
-                    │    Login      │
-                    │ E-mail/Fone   │
-                    └───────┬───────┘
-                            │
-                            ▼
-                    ┌───────────────┐
-                    │   Dashboard   │
-                    └───────┬───────┘
-                            │
-          ┌─────────────────┼─────────────────┐
-          ▼                 ▼                 ▼
-     ┌──────────┐      ┌──────────┐      ┌──────────┐
-     │ Destinos │      │  Roteiro │      │  Perfil  │
-     └────┬─────┘      └──────────┘      └────┬─────┘
-          │                                    │
-          ▼                                    ▼
-     ┌──────────┐                        ┌───────────┐
-     │ Favoritos│◄───────────────────────│ Favoritos │
-     └──────────┘                        └───────────┘
+├── app.py                 rotas e regras da aplicação
+├── config.py              configuração (lê o .env)
+├── extensions.py          banco, CSRF e limite de tentativas
+├── models.py              tabelas
+├── database.sql           criação opcional pelo phpMyAdmin
+├── services/
+│   ├── travel.py          OpenStreetMap, distâncias e links de comparação
+│   ├── catalogo.py        cidades do autocompletar e modo demonstração
+│   └── destinations.py    os 50 destinos
+├── templates/             páginas (Jinja) e partes reutilizáveis (_sidebar, _planner...)
+├── static/
+│   ├── css/style.css
+│   └── js/                common.js (funções compartilhadas) + um arquivo por página
+├── tests/                 testes automatizados (pytest)
+└── docs/                  imagens do README
 ```
 
----
+## Próximos passos
 
-## 📱 Interface
+- [ ] Recuperação de senha por e-mail
+- [ ] Exportar o roteiro em PDF
+- [ ] Upload de fotos da viagem
+- [ ] Deploy com HTTPS e CI no GitHub Actions
 
-O projeto utiliza HTML, CSS e JavaScript para criar uma interface web interativa.
+## Autor
 
-A aplicação foi estruturada com componentes reutilizáveis para reduzir repetição entre páginas e facilitar futuras alterações no visual.
-
----
-
-## 🧪 Validação
-
-Antes da publicação, recomenda-se verificar:
-
-- [ ] Cadastro de usuário
-- [ ] Login por e-mail
-- [ ] Login por telefone
-- [ ] Logout
-- [ ] Acesso ao perfil
-- [ ] Visualização dos 50 destinos
-- [ ] Adição de favorito
-- [ ] Remoção de favorito
-- [ ] Persistência dos favoritos
-- [ ] Criação/visualização do roteiro
-- [ ] Área de orçamento
-- [ ] Área de clima
-- [ ] Recursos de compartilhamento
-- [ ] Recursos de grupos
-
----
-
-## 🔮 Próximos passos
-
-Algumas evoluções que podem ser adicionadas futuramente:
-
-- [ ] Recuperação de senha
-- [ ] Confirmação de telefone/e-mail
-- [ ] Melhorias de responsividade
-- [ ] Testes automatizados
-- [ ] Paginação ou filtros avançados de destinos
-- [ ] Upload de fotos de viagem
-- [ ] Integração com mapas
-- [ ] Sistema de avaliações de destinos
-- [ ] Deploy em ambiente de produção
-- [ ] CI/CD com GitHub Actions
-
----
-
-## 📚 Objetivo do projeto
-
-Além de ser uma aplicação funcional, o Travel Monitor também serve como projeto de estudo e portfólio para desenvolvimento web com Python.
-
-O projeto aborda conceitos como:
-
-- Desenvolvimento backend
-- Templates HTML
-- Banco de dados
-- Autenticação
-- CRUD
-- Persistência de dados
-- JavaScript no frontend
-- Organização de projetos
-- Separação de responsabilidades
-- Desenvolvimento de interfaces web
-
----
-
-## 👨‍💻 Autor
-
-**Enzo Coutinho**
-
-GitHub:
-
-https://github.com/EnzoCoutinh0
-
----
-
+**Enzo Coutinho** · [github.com/EnzoCoutinh0](https://github.com/EnzoCoutinh0)

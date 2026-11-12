@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Pesquisar viagem{% endblock %}
+{% block head_extra %}{% include "_leaflet.html" %}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <span class="eyebrow">PESQUISA DE VIAGEM</span>
+  <h1>Olá, {{ usuario.nome.split(' ')[0] }}! Para onde vamos?</h1>
+  <p>Veja hotéis e pontos turísticos do destino no mapa e compare preços de voo, ônibus e hospedagem.</p>
+</header>
+
+<section class="card">
+  <form id="searchForm" class="search-form" novalidate>
+    <label>Origem
+      <span class="autocomplete"><input id="origem" autocomplete="off" placeholder="Ex.: Vitória, ES" required><span class="suggestions" role="listbox"></span></span>
+    </label>
+    <label>Destino
+      <span class="autocomplete"><input id="destino" autocomplete="off" placeholder="Ex.: Salvador, BA" required><span class="suggestions" role="listbox"></span></span>
+    </label>
+    <label>Data de ida<input id="data_ida" type="date" required></label>
+    <label>Noites<input id="noites" type="number" min="1" max="30" value="4" required></label>
+    <button id="searchBtn" class="btn primary" type="submit">{{ icon("search") }} Pesquisar</button>
+  </form>
+  <label class="switch-row">
+    <input id="demoMode" type="checkbox">
+    <span class="switch-ui" aria-hidden="true"></span>
+    <span>Modo demonstração <small class="muted">mostra voos, ônibus e hotéis fictícios para testar o orçamento</small></span>
+  </label>
+  <div id="searchStatus" aria-live="polite"></div>
+</section>
+
+<section id="results" class="card" hidden>
+  <div class="section-heading">
+    <div><span class="eyebrow">RESULTADOS</span><h2 id="resultTitle">Sua viagem</h2></div>
+    <span id="modeBadge" class="badge"></span>
+  </div>
+  <div id="compareLinks" class="compare-links"></div>
+  <div class="tabs" role="tablist">
+    <button class="tab active" role="tab" data-tab="hotels">{{ icon("bed") }} Hotéis <span class="count" data-count="hotels"></span></button>
+    <button class="tab" role="tab" data-tab="places">{{ icon("pin") }} Pontos turísticos <span class="count" data-count="places"></span></button>
+    <button class="tab" role="tab" data-tab="flights">{{ icon("plane") }} Voos</button>
+    <button class="tab" role="tab" data-tab="buses">{{ icon("bus") }} Ônibus</button>
+    <button class="tab" role="tab" data-tab="mapTab">{{ icon("map") }} Mapa</button>
+  </div>
+  <div id="hotels" class="tab-content"></div>
+  <div id="places" class="tab-content" hidden></div>
+  <div id="flights" class="tab-content" hidden></div>
+  <div id="buses" class="tab-content" hidden></div>
+  <div id="mapTab" class="tab-content" hidden><div id="searchMap" class="map-box"></div></div>
+</section>
+
+<section class="card">
+  <div class="section-heading"><div><span class="eyebrow">HISTÓRICO</span><h2>Pesquisas recentes</h2></div></div>
+  {% if viagens %}
+    <div class="history-list">
+      {% for v in viagens %}
+        <button type="button" class="history-item" data-origem="{{ v.origem }}" data-destino="{{ v.destino }}" data-data="{{ v.data_ida.isoformat() }}">
+          <span class="history-icon">{{ icon("plane") }}</span>
+          <span><strong>{{ v.origem }} → {{ v.destino }}</strong><small>{{ v.data_ida.strftime('%d/%m/%Y') }} · pesquisar de novo</small></span>
+        </button>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">Suas pesquisas vão aparecer aqui.</p>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/search.js') }}?v=5"></script>{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Criar conta{% endblock %}
+{% block public %}
+<div class="auth-shell">
+  {% with titulo="Seu próximo destino<br><em>começa aqui.</em>", texto="Crie sua conta para salvar pesquisas, favoritos, roteiros e orçamentos." %}{% include "_auth_visual.html" %}{% endwith %}
+  <main class="auth-card">
+    <span class="eyebrow">NOVA CONTA</span>
+    <h2>Criar sua conta</h2>
+    <p class="muted">{{ "Crie sua conta para abrir o convite que você recebeu." if next else "Você poderá entrar com o e-mail ou com o telefone." }}</p>
+    {% include "_flash.html" %}
+    <form method="post" class="form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="next" value="{{ next }}">
+      <label>Nome completo<input name="nome" value="{{ form.nome }}" maxlength="120" autocomplete="name" required autofocus></label>
+      <div class="grid-2">
+        <label>E-mail<input name="email" type="email" value="{{ form.email }}" maxlength="180" autocomplete="email" required></label>
+        <label>Telefone<input name="telefone" type="tel" value="{{ form.telefone }}" maxlength="25" autocomplete="tel" placeholder="(27) 99999-9999" required></label>
+      </div>
+      <label>Senha
+        <span class="password-wrap">
+          <input id="senha" name="senha" type="password" minlength="{{ senha_min }}" maxlength="128" autocomplete="new-password" required>
+          <button type="button" class="password-toggle" data-toggle-password="senha" aria-label="Mostrar senha" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </span>
+        <small class="hint" data-password-hint data-min="{{ senha_min }}">Mínimo de {{ senha_min }} caracteres. Dica: use uma frase, como “minha viagem pra bahia”.</small>
+      </label>
+      <label>Confirmar senha<input name="confirmar_senha" type="password" minlength="{{ senha_min }}" maxlength="128" autocomplete="new-password" required></label>
+      <button class="btn primary full" type="submit">Criar conta</button>
+    </form>
+    <p class="switch">Já tem conta? <a href="{{ url_for('login', next=next) if next else url_for('login') }}">Entrar</a></p>
+  </main>
+</div>
+{% endblock %}
