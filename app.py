@@ -40,7 +40,7 @@ SENHA_MIN, SENHA_MAX = 15, 128
 MAX_PRECO = 10_000_000
 
 
-# ---------------------------------------------------------------- utilidades
+# utilidades
 
 def normalize_phone(value) -> str:
     return re.sub(r"\D", "", str(value or ""))
@@ -151,7 +151,7 @@ def security_headers(response):
     return response
 
 
-# ---------------------------------------------------------------- autenticação
+# autenticação
 
 @app.get("/")
 def login():
@@ -240,7 +240,7 @@ def logout():
     return redirect(url_for("login"))
 
 
-# ---------------------------------------------------------------- páginas
+# páginas
 
 @app.get("/dashboard")
 @login_required
@@ -308,7 +308,7 @@ def perfil():
     )
 
 
-# ---------------------------------------------------------------- pesquisa
+# pesquisa
 
 @app.get("/api/cidades")
 @limiter.limit("60 per minute")
@@ -372,7 +372,7 @@ def destinos_api():
     return jsonify(destinos=rows)
 
 
-# ---------------------------------------------------------------- clima
+# clima
 
 @app.get("/api/clima")
 @login_required
@@ -422,7 +422,7 @@ def weather():
     return jsonify(destino=geo["display_name"], previsao=previsao)
 
 
-# ---------------------------------------------------------------- orçamento e carrinho
+# orçamento e carrinho
 
 def serialize_cart(uid):
     items = BudgetItem.query.filter_by(usuario_id=uid).order_by(BudgetItem.id.desc()).all()
@@ -501,7 +501,7 @@ def pacotes():
     return jsonify(packages=pacotes_base(), simulado=True)
 
 
-# ---------------------------------------------------------------- favoritos e alertas
+# favoritos e alertas
 
 def _fav_json(x):
     return {"id": x.id, "nome": x.nome, "cidade": x.cidade, "tipo": x.tipo, "lista": x.lista,
@@ -652,7 +652,7 @@ def email_test():
     return jsonify(ok=True, para=user.email)
 
 
-# ---------------------------------------------------------------- roteiros
+# roteiros
 
 def _roteiro_json(r, papel):
     return {"id": r.id, "destino": r.destino, "data_inicio": r.data_inicio.isoformat(), "dias": r.dias, "papel": papel}
@@ -895,7 +895,7 @@ def shared_route_public(token):
     return redirect(url_for("roteiro_compartilhado_page", abrir=r.id))
 
 
-# ---------------------------------------------------------------- viagens em grupo
+# viagens em grupo
 
 def grupo_access(gid):
     g_ = db.session.get(ViagemGrupo, gid)
@@ -1066,7 +1066,7 @@ def grupo_invite(token):
     return redirect(url_for("grupo_page", abrir=grupo.id))
 
 
-# ---------------------------------------------------------------- erros
+# erros
 
 @app.errorhandler(CSRFError)
 def csrf_error(_):

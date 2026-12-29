@@ -71,7 +71,7 @@ def enviar_email(para: str, assunto: str, html: str, texto: str) -> None:
         raise EmailError(f"Não foi possível enviar o e-mail ({exc.__class__.__name__}).") from exc
 
 
-# ---------------------------------------------------------------- modelos de e-mail
+# modelos de e-mail
 
 def _layout(titulo: str, corpo_html: str, botao_texto: str = "", botao_link: str = "", rodape: str = "") -> str:
     botao = (f'<a href="{escape(botao_link)}" style="display:inline-block;margin-top:22px;background:#5f8a66;color:#fff;'

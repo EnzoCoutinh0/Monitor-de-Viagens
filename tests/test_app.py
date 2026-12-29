@@ -21,7 +21,7 @@ def sem_internet(monkeypatch):
     ])
 
 
-# ------------------------------------------------------------ cadastro e login
+# cadastro e login
 
 def test_cadastro_valida_e_cria_conta(cliente):
     r = cliente.cadastrar("Enzo", "enzo@teste.com", "(27) 99999-0001", senha="curta")
@@ -70,7 +70,7 @@ def test_todas_as_paginas_abrem(logado):
     assert logado.get("/nao-existe").status_code == 404
 
 
-# ------------------------------------------------------------ pesquisa
+# pesquisa
 
 def test_pesquisa_demo_e_real(logado):
     r = logado.api("POST", "/api/viagens/pesquisar", {"origem": "Vitória, ES", "destino": "Salvador, BA", "data_ida": AMANHA, "noites": 3, "demo": True})
@@ -90,7 +90,7 @@ def test_pesquisa_recusa_data_no_passado(logado):
     assert r.status_code == 400
 
 
-# ------------------------------------------------------------ clima
+# clima
 
 class _Resp:
     def __init__(self, payload): self.payload = payload
@@ -116,7 +116,7 @@ def test_clima_usa_datas_validas_para_o_open_meteo(logado, monkeypatch):
     assert logado.get(f"/api/clima?destino=Vitória&data={(HOJE + timedelta(days=20)).isoformat()}").status_code == 400
 
 
-# ------------------------------------------------------------ carrinho, favoritos, alertas
+# carrinho, favoritos, alertas
 
 def test_carrinho_completo(logado):
     d = logado.api("POST", "/api/carrinho", {"categoria": "hotel", "nome": "Hotel X", "preco_unitario": "199,90", "quantidade": 2}).get_json()
@@ -143,7 +143,7 @@ def test_alertas_encontram_pacote_simulado(logado):
     assert hits and hits[0]["destino"] == "Curitiba, PR"
 
 
-# ------------------------------------------------------------ roteiros
+# roteiros
 
 def _novo_roteiro(c, dias=3):
     return c.api("POST", "/api/roteiros", {"destino": "Salvador, BA", "data_inicio": AMANHA, "dias": dias}).get_json()["id"]
@@ -196,7 +196,7 @@ def test_adicionar_membro_por_email(logado, outro):
     assert outro.get("/api/roteiros").get_json()["roteiros"][0]["papel"] == "membro"
 
 
-# ------------------------------------------------------------ grupos
+# grupos
 
 def test_viagem_em_grupo(logado, outro):
     gid = logado.api("POST", "/api/grupos", {"nome": "Férias", "destino": "Salvador", "dias": 5}).get_json()["id"]
@@ -218,7 +218,7 @@ def test_viagem_em_grupo(logado, outro):
     assert outro.get(f"/api/grupos/{gid}").status_code == 404
 
 
-# ------------------------------------------------------------ serviços
+# serviços
 
 def test_links_de_comparacao():
     links = travel.compare_links("Vitória, ES", "Rio de Janeiro, RJ", date(2027, 1, 10), 3)
@@ -238,7 +238,7 @@ def test_historico_sem_pesquisas_repetidas(logado):
     assert html.count('class="history-item"') == 1
 
 
-# ------------------------------------------------------------ e-mails
+# e-mails
 
 @pytest.fixture
 def caixa(monkeypatch):
@@ -291,7 +291,8 @@ def test_alerta_envia_email_uma_unica_vez(logado, caixa):
     d = logado.api("POST", "/api/alertas", {"destino": "Curitiba", "preco_alvo": 3000}).get_json()
     assert d["emails_enviados"] == 1 and "Curitiba" in caixa[0]["assunto"] and caixa[0]["para"] == "enzo@teste.com"
     assert "/perfil" in caixa[0]["texto"]
-    assert app_module.enviar_alertas()["enviados"] == 0  # já avisado
+    with app_module.app.app_context():
+        assert app_module.enviar_alertas()["enviados"] == 0  # já avisado
     logado.api("POST", "/api/alertas", {"destino": "Belo Horizonte", "preco_alvo": 100})  # não atingido
     assert len(caixa) == 1
 
