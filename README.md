@@ -1,24 +1,18 @@
-# ✈️ Travel Monitor
+# Travel Monitor
 
-Plataforma web em **Python (Flask)** para planejar viagens: pesquisa de destinos com mapa, roteiro dia a dia, roteiro colaborativo, viagem em grupo com divisão de gastos, orçamento, previsão do tempo e favoritos.
+Site em Python (Flask) para planejar viagens, sozinho ou em grupo.
 
 ![Pesquisa de viagem](docs/pesquisa.png)
 
-## Funcionalidades
+## O que dá para fazer
 
-| Área | O que faz |
-|---|---|
-| 🔐 **Conta** | Cadastro e login por **e-mail ou telefone** (com ou sem máscara). Senhas com Argon2. |
-| 🔎 **Pesquisa** | Hotéis e pontos turísticos reais do destino (OpenStreetMap), no mapa e em lista. Links prontos para comparar preços no **Google Voos** e no **Booking** com as datas preenchidas. |
-| 🧪 **Modo demonstração** | Voos, ônibus e hotéis fictícios (identificados como tal) para testar o orçamento. |
-| 🌎 **50 destinos** | Busca por cidade, país ou atração, filtro por região e por favoritos. |
-| 🗺️ **Roteiro** | Viagem dividida por dias, atividades por horário e localização automática no mapa. |
-| 👥 **Roteiro compartilhado** | Convite **por e-mail** ou por link: quem entra na conta passa a editar junto. O dono controla os participantes. |
-| ✈ **Viagem em grupo** | Convite por link, gastos lançados por qualquer participante e **valor por pessoa**. |
-| 💰 **Orçamento** | Carrinho com itens da pesquisa, pacotes de exemplo ou itens manuais, total por categoria. |
-| ☀️ **Clima** | Previsão de 7 dias (Open-Meteo) para destinos no Brasil e no exterior. |
-| 🔔 **Alertas de preço** | Aviso **por e-mail** quando um pacote fica abaixo do valor definido. |
-| 👤 **Perfil** | Favoritos, “quero visitar”, alertas de preço, histórico e orçamentos salvos. |
+- Pesquisar hotéis e pontos turísticos do destino no mapa, com links prontos para o Google Voos e o Booking.
+- Montar o roteiro por dia e horário e convidar outras pessoas para editar junto.
+- Dividir os gastos de uma viagem em grupo e ver o valor por pessoa.
+- Montar um orçamento e receber alerta de preço por e-mail.
+- Ver a previsão do tempo de 7 dias.
+
+Voos, ônibus e hotéis com preço existem só no modo demonstração e são fictícios.
 
 <p align="center"><img src="docs/celular.png" width="260" alt="Versão para celular"></p>
 
